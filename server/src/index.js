@@ -24,6 +24,7 @@ app.use(express.json());
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/battles', require('./routes/battleRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
+app.use('/api/execute', require('./routes/executionRoutes'));
 
 app.get('/', (req, res) => {
     res.send('CP WARS API is running');
@@ -34,6 +35,31 @@ const io = new Server(server, {
     cors: {
         origin: process.env.CLIENT_URL,
         methods: ["GET", "POST"]
+    }
+});
+
+const jwt = require('jsonwebtoken');
+const User = require('./models/User');
+
+// Socket authentication middleware
+io.use(async (socket, next) => {
+    try {
+        const token = socket.handshake.auth.token;
+        if (!token) {
+            return next(new Error('Authentication error'));
+        }
+
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const user = await User.findById(decoded.id).select('-password');
+        
+        if (!user) {
+            return next(new Error('User not found'));
+        }
+
+        socket.user = user;
+        next();
+    } catch (error) {
+        next(new Error('Authentication error'));
     }
 });
 

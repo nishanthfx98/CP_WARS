@@ -10,7 +10,11 @@ export const SocketProvider = ({ children }) => {
 
     useEffect(() => {
         if (user) {
-            const newSocket = io('http://localhost:5000');
+            const newSocket = io('http://localhost:5000', {
+                auth: {
+                    token: user.token
+                }
+            });
             setSocket(newSocket);
 
             return () => newSocket.close();

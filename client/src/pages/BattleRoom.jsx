@@ -104,7 +104,7 @@ const BattleRoom = () => {
 
     const handleSendMessage = (text) => {
         if (socket && user) {
-            socket.emit('send_message', { battleId: id, message: text, username: user.username });
+            socket.emit('send_message', { battleId: id, message: text });
         }
     };
 
@@ -128,14 +128,13 @@ const BattleRoom = () => {
             battleId: id,
             code,
             language,
-            problemId: problem._id,
-            userId: user._id
+            problemId: problem._id
         });
     };
 
     const handleSurrender = () => {
         if (confirm('Are you sure you want to surrender? Your team will forfeit properly.')) {
-            socket.emit('forfeit_battle', { battleId: id, userId: user._id });
+            socket.emit('forfeit_battle', { battleId: id });
         }
     };
 

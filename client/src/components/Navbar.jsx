@@ -51,15 +51,23 @@ const Navbar = () => {
                             </motion.button>
                         </div>
                     ) : (
-                        <div className="flex space-x-4">
-                            <NavLink to="/login" label="Login" />
+                        <div className="flex items-center space-x-4">
+                            <Link to="/login">
+                                <motion.button
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    className="bg-gray-700 hover:bg-gray-600 text-white px-6 py-2 rounded font-bold border border-gray-600 transition"
+                                >
+                                    LOGIN
+                                </motion.button>
+                            </Link>
                             <Link to="/signup">
                                 <motion.button
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
                                     className="bg-neon-purple hover:bg-fuchsia-600 text-white px-6 py-2 rounded font-bold shadow-[0_0_15px_rgba(188,19,254,0.5)] transition"
                                 >
-                                    INITIALIZE
+                                    SIGNUP
                                 </motion.button>
                             </Link>
                         </div>
